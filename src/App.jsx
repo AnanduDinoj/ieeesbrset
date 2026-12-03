@@ -1,7 +1,7 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
-// ... (all your other component imports remain the same)
 import Header from './components/Header';
 import About from './components/About';
 import Gallery from './components/Gallery';
@@ -25,7 +25,7 @@ const Home = () => (
   <>
     <Header />
     <About />
-    <IEEEMembership/>
+    <IEEEMembership />
     <Societies />
     <Announcements />
     <Newsletters />
@@ -36,15 +36,12 @@ const Home = () => (
   </>
 );
 
-// Layout component to conditionally apply background
+// Layout component
 const Layout = ({ children }) => {
   const location = useLocation();
+
   const noBgPages = ['/events', '/execom'];
 
-  // ❌ REMOVED: This line was incorrectly hiding the background on event detail pages.
-  // const isEventDetailPage = location.pathname.startsWith('/event/');
-  
-  // ✅ CHANGED: Simplified the logic to only check the noBgPages array.
   const isNoBg = noBgPages.includes(location.pathname);
 
   return (
@@ -53,7 +50,7 @@ const Layout = ({ children }) => {
       style={
         !isNoBg
           ? {
-              backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), url('/bg.jpg')",
+              backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), url('${import.meta.env.BASE_URL}bg.jpg')`,
               backgroundAttachment: 'fixed',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
@@ -70,7 +67,7 @@ const Layout = ({ children }) => {
 
 const App = () => {
   return (
-   <BrowserRouter basename="/ieeesbrset">
+    <BrowserRouter basename="/ieeesbrset">
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -78,7 +75,6 @@ const App = () => {
           <Route path="/execom" element={<Execom />} />
           <Route path="/profile/:memberId" element={<Profile />} />
           <Route path="/event/:eventId" element={<EventDetail />} />
-          {/* Add more routes as needed */}
         </Routes>
       </Layout>
     </BrowserRouter>
