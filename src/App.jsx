@@ -70,7 +70,7 @@ const Layout = ({ children }) => {
 
 const App = () => {
   return (
-    <BrowserRouter>
+   <BrowserRouter basename="/ieeesbrset">
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
