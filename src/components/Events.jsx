@@ -25,7 +25,7 @@ const itemVariants = {
   },
 };
 
-// --- UPCOMING EVENT CARD ---
+// --- EVENT CARD ---
 const UpcomingEventCard = ({ event }) => (
   <motion.div
     variants={itemVariants}
@@ -41,29 +41,37 @@ const UpcomingEventCard = ({ event }) => (
       />
     </div>
 
-    <div className='p-6 flex flex-col flex-grow'>
-      <p className='text-sm text-ieee-blue font-semibold mb-2'>{event.date}</p>
-      <h4 className='text-xl font-bold text-gray-800 mb-3'>{event.name}</h4>
-      <p className='text-gray-600 mb-6 text-sm leading-relaxed flex-grow'>
+    <div className="p-6 flex flex-col flex-grow">
+      <p className="text-sm text-ieee-blue font-semibold mb-2">
+        {event.date}
+      </p>
+
+      <h4 className="text-xl font-bold text-gray-800 mb-3">
+        {event.name}
+      </h4>
+
+      <p className="text-gray-600 mb-6 text-sm leading-relaxed flex-grow">
         {event.description}
       </p>
 
       <div className="mt-auto flex flex-col sm:flex-row gap-3">
         <Link
           to={`/event/${event.id}`}
-          className='text-center w-full bg-gray-700 text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition shadow-sm font-semibold'
+          className="text-center w-full bg-gray-700 text-white px-5 py-2.5 rounded-md hover:bg-gray-800 transition shadow-sm font-semibold"
         >
           View Details
         </Link>
 
-        <a
-          href={event.registerLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className='text-center w-full bg-ieee-blue text-white px-5 py-2.5 rounded-md hover:bg-opacity-90 transition shadow-sm font-semibold'
-        >
-          Register Now
-        </a>
+        {event.registerLink && (
+          <a
+            href={event.registerLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-center w-full bg-ieee-blue text-white px-5 py-2.5 rounded-md hover:bg-opacity-90 transition shadow-sm font-semibold"
+          >
+            Register Now
+          </a>
+        )}
       </div>
     </div>
   </motion.div>
@@ -85,9 +93,12 @@ const PastEventCard = ({ event }) => (
       />
     </div>
 
-    <div className='p-4'>
-      <p className='text-xs text-gray-500 mb-1'>{event.date}</p>
-      <h5 className='text-base font-bold text-gray-800 leading-tight truncate'>
+    <div className="p-4">
+      <p className="text-xs text-gray-500 mb-1">
+        {event.date}
+      </p>
+
+      <h5 className="text-base font-bold text-gray-800 leading-tight truncate">
         {event.name}
       </h5>
     </div>
@@ -123,15 +134,42 @@ const Events = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            Discover our upcoming workshops, seminars, and competitions.
+            Discover our workshops, seminars, and competitions.
           </motion.p>
         </div>
       </header>
 
       <main className="main-content">
-        <section className='page-section'>
+        <section className="page-section">
+
+          {/* 2025 EVENTS */}
+          <div className="mb-16">
+            <div className="text-center mb-8">
+              <h3 className="section-subtitle">
+                2025 Events
+                <span className="subtitle-underline absolute bottom-0 left-1/2 -translate-x-1/2"></span>
+              </h3>
+            </div>
+
+            <motion.div
+              className="event-grid-small"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              {upcomingEvents.map((event) => (
+                <UpcomingEventCard
+                  key={event.id}
+                  event={event}
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* OLDER EVENTS */}
           {Object.entries(pastEvents).map(([society, events]) => (
-            <div key={society} className='mb-16'>
+            <div key={society} className="mb-16">
               <div className="text-center mb-8">
                 <h3 className="section-subtitle">
                   {society}
@@ -140,7 +178,7 @@ const Events = () => {
               </div>
 
               <motion.div
-                className='event-grid-small'
+                className="event-grid-small"
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -155,6 +193,7 @@ const Events = () => {
               </motion.div>
             </div>
           ))}
+
         </section>
       </main>
     </div>
