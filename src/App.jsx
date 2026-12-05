@@ -21,6 +21,10 @@ import IEEEMembership from './components/IEEEMembership';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+// --- BASE URL ---
+const BASE_URL = import.meta.env.BASE_URL;
+
+// --- HOME PAGE ---
 const Home = () => (
   <>
     <Header />
@@ -36,7 +40,7 @@ const Home = () => (
   </>
 );
 
-// Layout component
+// --- LAYOUT ---
 const Layout = ({ children }) => {
   const location = useLocation();
 
@@ -50,7 +54,7 @@ const Layout = ({ children }) => {
       style={
         !isNoBg
           ? {
-              backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), url('${import.meta.env.BASE_URL}bg.jpg')`,
+              backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), url('${BASE_URL}bg.jpg')`,
               backgroundAttachment: 'fixed',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
@@ -65,9 +69,10 @@ const Layout = ({ children }) => {
   );
 };
 
+// --- MAIN APP ---
 const App = () => {
   return (
-    <BrowserRouter basename="/ieeesbrset">
+    <BrowserRouter basename={BASE_URL.replace(/\/$/, '')}>
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
