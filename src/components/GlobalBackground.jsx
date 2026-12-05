@@ -1,10 +1,12 @@
-import React, { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+
+import React from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const GlobalBackground = ({ src, type = "image" }) => {
-  const ref = useRef()
-  const { scrollY } = useScroll()
-  const y = useTransform(scrollY, [0, 500], [0, -100]) // Adjust parallax depth
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 500], [0, -100]);
+
+  const BASE_URL = import.meta.env.BASE_URL;
 
   return (
     <>
@@ -22,17 +24,18 @@ const GlobalBackground = ({ src, type = "image" }) => {
         <motion.div
           style={{
             y,
-            backgroundImage: `url("/bg.jpg")`,
+            backgroundImage: `url("${src || `${BASE_URL}bg.jpg`}")`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
           className="fixed top-0 left-0 w-full h-full z-[-10]"
         />
       )}
+
       {/* Optional overlay for darkening */}
       <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-80 z-[-5]" />
     </>
-  )
-}
+  );
+};
 
-export default GlobalBackground
+export default GlobalBackground;
