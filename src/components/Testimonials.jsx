@@ -1,18 +1,21 @@
+
 import React from "react";
 import { motion } from "framer-motion";
+
+const BASE_URL = import.meta.env.BASE_URL;
 
 const testimonialsData = [
   {
     name: "ER. A SUHAIR",
     title: "Chair IEEE PES Kerala Chapter",
-    image: "/Testimonial/suhair.png", // <-- Corrected path
+    image: `${BASE_URL}Testimonial/suhair.png`,
     alt: "Er. A Suhair",
     text: `I am happy to endorse that IEEE PES Student Branch of RSET has been quite active from its inception and has been organizing quality events and won recognition. I hope they will continue to do the good work and will remain the pride of the IEEE Student community in the years to come. Wishing them all the very best.`,
   },
   {
     name: "DR. BIJUNA KUNJU K",
     title: "Professor and Head, DEE TKMCE, Kollam",
-    image: "/Testimonial/bijuna.png", // <-- Corrected path
+    image: `${BASE_URL}Testimonial/bijuna.png`,
     alt: "Dr. Bijuna Kunju K",
     text: `It is indeed a very happy feeling to write about the IAS SB Chapter of RSET. Being the Chair of IA/IE/PELS Joint Chapter Kerala, I had the very rare opportunity to work together with two volunteers of RSET, Eldho and Nivetha. I do congratulate the SB Chapter of RSET for moulding these volunteers as the best volunteers of the Section. All the best in all your future endeavours also. With the SB under the control of Nivetha, I am sure it will reap success after success.`,
   },
@@ -38,44 +41,43 @@ const itemVariants = {
 
 // Reusable TestimonialCard Component
 const TestimonialCard = ({ testimonial }) => (
+  <motion.div
+    variants={itemVariants}
+    whileHover={{ y: -8 }}
+    className="relative group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200 p-8 pb-24"
+  >
+    {/* Quote Icon */}
     <motion.div
-        variants={itemVariants}
-        whileHover={{ y: -8 }}
-        className="relative group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200 p-8 pb-24"
+      className="text-6xl text-ieee-blue/10 mb-4 absolute top-4 left-4"
+      initial={{ opacity: 0, rotate: -15 }}
+      whileInView={{ opacity: 1, rotate: 0 }}
+      transition={{ duration: 0.7, delay: 0.2 }}
+      viewport={{ once: true }}
     >
-        {/* Quote Icon */}
-        <motion.div
-            className="text-6xl text-ieee-blue/10 mb-4 absolute top-4 left-4"
-            initial={{ opacity: 0, rotate: -15 }}
-            whileInView={{ opacity: 1, rotate: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            viewport={{ once: true }}
-        >
-            ❝
-        </motion.div>
-
-        {/* Text */}
-        <p className="text-base leading-relaxed text-gray-700 italic relative z-10">
-            {testimonial.text}
-        </p>
-
-        {/* Author Section */}
-        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 w-full">
-            <motion.img
-                src={testimonial.image}
-                alt={testimonial.alt}
-                className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
-            />
-            <div className="text-center bg-white px-4 py-1 rounded-lg">
-                <p className="font-bold text-ieee-blue tracking-wide text-sm">
-                    {testimonial.name}
-                </p>
-                <p className="text-gray-500 text-xs">{testimonial.title}</p>
-            </div>
-        </div>
+      ❝
     </motion.div>
-);
 
+    {/* Text */}
+    <p className="text-base leading-relaxed text-gray-700 italic relative z-10">
+      {testimonial.text}
+    </p>
+
+    {/* Author Section */}
+    <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 w-full">
+      <motion.img
+        src={testimonial.image}
+        alt={testimonial.alt}
+        className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
+      />
+      <div className="text-center bg-white px-4 py-1 rounded-lg">
+        <p className="font-bold text-ieee-blue tracking-wide text-sm">
+          {testimonial.name}
+        </p>
+        <p className="text-gray-500 text-xs">{testimonial.title}</p>
+      </div>
+    </div>
+  </motion.div>
+);
 
 const Testimonials = () => {
   return (
@@ -83,7 +85,6 @@ const Testimonials = () => {
       className="relative py-24 px-6 md:px-12 lg:px-24 bg-gray-50 text-gray-900 overflow-hidden font-sans"
       id="testimonials"
     >
-      
       {/* Section Header */}
       <div className="text-center mb-24 max-w-4xl mx-auto">
         <motion.h2
@@ -115,4 +116,3 @@ const Testimonials = () => {
 };
 
 export default Testimonials;
-
