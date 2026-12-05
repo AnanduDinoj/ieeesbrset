@@ -16,7 +16,7 @@ export const societies = {
     { name: "Krishnapriya M", position: "IEEE Student Branch Vice Chair", img: "krishnapriya m.jpg", link: "Krishnapriya" },
     { name: "Kriselle Thomas", position: "Secretary", img: "kriselle_thomas.png", link: "kriselle" },
     { name: "Michal Mathew", position: "Treasurer", img: "MICHAL MATHEW.jpg", link: "MICHAL" },
-    { name: "Adriel Bobby", position: "Technical Coordinator", img: "Adriel Bobby.JPG", link: "adriel" },
+    { name: "Adriel Bobby", position: "Technical Coordinator", img: "Adriel Bobby.jpg", link: "adriel" },
     { name: "Justin Joven", position: "Electronic Communications Coordinator", img: "JUSTIN JOVEN.jpg", link: "justin" },
     { name: "Aleena Anie Shibu", position: "Membership Development Coordinator", img: "Aleena Anie Shibu.jpg", link: "aleena" },
     { name: "Athulya Aravindhakshan", position: "Membership Development Coordinator", img: "Athulya Aravindhakshan_.jpg", link: "athulya" },
