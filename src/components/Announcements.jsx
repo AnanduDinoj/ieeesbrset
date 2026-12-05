@@ -1,20 +1,27 @@
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// --- BASE URL ---
+const BASE_URL = import.meta.env.BASE_URL;
+const studentAwardImage = (filename) => `${BASE_URL}StudentAwards/${filename}`;
+
 // --- Data for the two galleries ---
 const sbImages = [
-  // '/SbAwards/sba2.jpeg', '/SbAwards/sba3.jpeg', '/SbAwards/sba4.png',
-  // '/SbAwards/sba5.jpeg', '/SbAwards/sba6.jpeg', '/SbAwards/sba7.jpeg',
-  // '/SbAwards/sba8.jpeg', '/SbAwards/sba9.jpeg',
-  '/StudentAwards/sa24.jpeg'
+  // 'SbAwards/sba2.jpeg', 'SbAwards/sba3.jpeg', 'SbAwards/sba4.png',
+  // 'SbAwards/sba5.jpeg', 'SbAwards/sba6.jpeg', 'SbAwards/sba7.jpeg',
+  // 'SbAwards/sba8.jpeg', 'SbAwards/sba9.jpeg',
+  studentAwardImage('sa24.jpeg')
 ];
 
 const studentImages = [
-  '/StudentAwards/sa20.jpeg', '/StudentAwards/sa21.jpeg',
-  '/StudentAwards/sa22.jpeg', '/StudentAwards/sa23.jpeg',
-  
-  // '/StudentAwards/sa2.jpeg', '/StudentAwards/sa3.jpeg',
-  // '/StudentAwards/sa4.jpeg',
+  studentAwardImage('sa20.jpeg'),
+  studentAwardImage('sa21.jpeg'),
+  studentAwardImage('sa22.jpeg'),
+  studentAwardImage('sa23.jpeg'),
+
+  // 'StudentAwards/sa2.jpeg', 'StudentAwards/sa3.jpeg',
+  // 'StudentAwards/sa4.jpeg',
 ];
 
 // --- ANIMATION VARIANTS ---
@@ -54,12 +61,10 @@ const AwardCard = ({ src, alt, onClick, layoutId }) => (
     className="group bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer h-full"
     onClick={onClick}
   >
-    {/* ✅ CHANGED: Removed 'aspect-[4/3]' to prevent cropping */}
     <div className="overflow-hidden">
       <motion.img
         src={src}
         alt={alt}
-        // ✅ CHANGED: Replaced 'h-full object-cover' with 'h-auto block' to show full image content
         className="w-full h-auto block transform group-hover:scale-105 transition-transform duration-500 ease-out"
         layoutId={layoutId}
       />
@@ -71,16 +76,16 @@ const Achievements = () => {
   const [randomImages, setRandomImages] = useState([]);
   const [selectedImg, setSelectedImg] = useState(null);
 
-  // This effect runs once on mount to select and set the random images
+  // Select and shuffle images once on mount
   useEffect(() => {
     const randomSb = shuffleArray(sbImages).slice(0, 4);
     const randomStudent = shuffleArray(studentImages).slice(0, 4);
     setRandomImages(shuffleArray([...randomSb, ...randomStudent]));
-  }, []); // Empty array ensures this runs only once
+  }, []);
 
   return (
     <div className="relative py-24 px-6 md:px-12 lg:px-24 bg-gray-50 text-gray-900 overflow-hidden font-sans">
-      
+
       {/* --- Section Header --- */}
       <div className="text-center mb-16 max-w-4xl mx-auto">
         <motion.h2
@@ -93,6 +98,7 @@ const Achievements = () => {
           Our <span className="text-ieee-blue">Achievements</span>
           <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-ieee-blue rounded-full"></span>
         </motion.h2>
+
         <motion.p
           className="text-gray-600 mt-6 text-base md:text-lg"
           initial={{ opacity: 0 }}
@@ -104,8 +110,7 @@ const Achievements = () => {
         </motion.p>
       </div>
 
-      {/* --- Simplified Random Image Gallery --- */}
-      {/* ✅ OPTIONAL: Added 'items-start' to align cards of varying heights nicely */}
+      {/* --- Random Image Gallery --- */}
       <motion.div
         className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto items-start"
         variants={containerVariants}
@@ -127,7 +132,7 @@ const Achievements = () => {
       <AnimatePresence>
         {selectedImg && (
           <motion.div
-            className='fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50 p-4'
+            className="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50 p-4"
             onClick={() => setSelectedImg(null)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -138,7 +143,7 @@ const Achievements = () => {
               layoutId={`image-${selectedImg}`}
               src={selectedImg}
               alt="Enlarged achievement"
-              className='max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl'
+              className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
           </motion.div>
