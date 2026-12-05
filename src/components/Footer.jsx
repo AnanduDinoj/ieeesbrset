@@ -1,6 +1,10 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+
+// --- BASE URL ---
+const BASE_URL = import.meta.env.BASE_URL;
 
 // --- ANIMATION VARIANTS ---
 const containerVariants = {
@@ -20,14 +24,12 @@ const itemVariants = {
   },
 };
 
-// --- ✅ UPDATED Reusable NavLink Component ---
-// This component now intelligently switches between <Link> for page navigation
-// and <a> for same-page anchor links.
+// --- REUSABLE FOOTER LINK ---
 const FooterLink = ({ to, children }) => {
   const isAnchorLink = to.startsWith('#');
 
-  // Common classes for both link types
-  const linkClasses = "relative w-fit block hover:text-white transition-colors duration-300 group";
+  const linkClasses =
+    "relative w-fit block hover:text-white transition-colors duration-300 group";
 
   return (
     <motion.li variants={itemVariants}>
@@ -46,8 +48,15 @@ const FooterLink = ({ to, children }) => {
   );
 };
 
-
 const Footer = () => {
+  const location = useLocation();
+
+  // Generate links that work from every page
+  const sectionLink = (section) =>
+    location.pathname === '/'
+      ? `#${section}`
+      : `/#${section}`;
+
   return (
     <footer
       className="relative pt-20 pb-8 px-6 md:px-12 lg:px-24 bg-gray-900 w-full overflow-hidden text-gray-300 font-sans"
@@ -56,7 +65,7 @@ const Footer = () => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,98,155,0.1),transparent_50%)] pointer-events-none"></div>
 
       <div className="container mx-auto max-w-7xl relative z-10">
-        <motion.div 
+        <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12"
           initial="hidden"
           whileInView="visible"
@@ -67,12 +76,13 @@ const Footer = () => {
           <motion.div className="lg:col-span-2" variants={itemVariants}>
             <img
               className="w-36 mb-4"
-              src="/logo.png"
+              src={`${BASE_URL}logo.png`}
               alt="IEEE RSET SB Logo"
             />
+
             <p className="text-gray-400 leading-relaxed text-sm max-w-sm">
               IEEE Student Branch
-              <br/>
+              <br />
               Rajagiri School of Engineering and Technology
               <br />
               Kakkanad, Kochi, Kerala - 682039
@@ -85,13 +95,13 @@ const Footer = () => {
               Quick Links
               <span className="absolute left-0 -bottom-1.5 w-10 h-0.5 bg-ieee-blue rounded-full"></span>
             </h3>
-            {/* ✅ UPDATED Links to use anchor paths */}
+
             <ul className="flex flex-col gap-3 text-gray-400">
-                <FooterLink to="#about">About Us</FooterLink>
-                <FooterLink to="/events">Events</FooterLink>
-                <FooterLink to="/execom">Execom</FooterLink>
-                <FooterLink to="#gallery">Gallery</FooterLink>
-                <FooterLink to="#contact">Contact</FooterLink>
+              <FooterLink to={sectionLink('about')}>About Us</FooterLink>
+              <FooterLink to="/events">Events</FooterLink>
+              <FooterLink to="/execom">Execom</FooterLink>
+              <FooterLink to={sectionLink('gallery')}>Gallery</FooterLink>
+              <FooterLink to={sectionLink('contact')}>Contact</FooterLink>
             </ul>
           </motion.div>
 
@@ -101,15 +111,18 @@ const Footer = () => {
               Stay Connected
               <span className="absolute left-0 -bottom-1.5 w-10 h-0.5 bg-ieee-blue rounded-full"></span>
             </h3>
+
             <p className="text-gray-400 mb-4 max-w-xs text-sm">
               Get the latest news and updates from our SB.
             </p>
+
             <div className="flex gap-2 flex-col sm:flex-row">
               <input
                 type="email"
                 placeholder="Enter your email"
                 className="p-3 rounded-md bg-gray-800 text-gray-300 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300 w-full flex-grow"
               />
+
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
